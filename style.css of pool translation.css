@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #24233a;
+  background: #f5f6fc;
+}
+
+body { min-height: 100vh; }
+
+.topbar {
+  min-height: 76px;
+  padding: 18px max(6%, calc((100% - 1100px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  border-bottom: 1px solid #ececf4;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #282544;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: #fff;
+  background: #6557d9;
+  font-size: 19px;
+}
+
+.tagline, .eyebrow {
+  color: #88869c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page {
+  width: min(920px, calc(100% - 32px));
+  margin: 58px auto 36px;
+}
+
+.intro { text-align: center; margin-bottom: 32px; }
+.eyebrow { color: #6557d9; margin-bottom: 13px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -1.5px; }
+h1 span { color: #6557d9; }
+.subtitle { color: #77758a; margin-top: 13px; font-size: 15px; }
+
+.translator-card {
+  background: #fff;
+  padding: 26px;
+  border: 1px solid #ecebf5;
+  border-radius: 20px;
+  box-shadow: 0 16px 45px rgba(39, 34, 90, .07);
+}
+
+.language-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.language-field {
+  display: block;
+  padding: 11px 14px;
+  border: 1px solid #e5e4ee;
+  border-radius: 11px;
+}
+.language-field span, .panel-heading {
+  display: block;
+  color: #858398;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+.language-field select {
+  width: 100%;
+  margin-top: 7px;
+  border: 0;
+  outline: 0;
+  color: #292740;
+  background: transparent;
+  font-size: 15px;
+}
+.swap-button {
+  height: 44px;
+  border: 1px solid #e5e1ff;
+  border-radius: 11px;
+  color: #6557d9;
+  background: #f4f1ff;
+  font-size: 24px;
+  cursor: pointer;
+}
+.text-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #e7e6ef;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.panel { min-height: 240px; padding: 18px; }
+.panel + .panel { border-left: 1px solid #e7e6ef; background: #fcfbff; }
+.panel-heading { display: flex; justify-content: space-between; gap: 10px; }
+#characterCount, .output-mark { color: #aaa8b8; font-size: 10px; letter-spacing: 0; }
+textarea {
+  width: 100%;
+  height: 145px;
+  margin-top: 17px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  color: #292740;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.output-text {
+  min-height: 145px;
+  padding-top: 17px;
+  color: #343149;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.text-action {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 11px;
+  color: #6557d9;
+  background: #f0edff;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.output-actions { display: flex; gap: 8px; }
+.translate-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #6557d9;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.translate-button:hover { background: #5144c3; }
+.translate-button:disabled { opacity: .65; cursor: wait; }
+.translate-button span { margin-left: 6px; font-size: 19px; }
+.status { min-height: 18px; margin-top: 13px; text-align: center; color: #77758a; font-size: 12px; }
+.footnote { margin-top: 18px; text-align: center; color: #9290a2; font-size: 11px; }
+
+@media (max-width: 650px) {
+  .topbar { padding: 16px; }
+  .tagline { font-size: 8px; letter-spacing: 1px; }
+  .page { margin-top: 36px; }
+  .translator-card { padding: 16px; }
+  .language-row { grid-template-columns: 1fr 42px 1fr; gap: 7px; }
+  .language-field { padding: 10px 8px; }
+  .language-field select { font-size: 13px; }
+  .text-panels { grid-template-columns: 1fr; }
+  .panel + .panel { border-left: 0; border-top: 1px solid #e7e6ef; }
+  .panel { min-height: 210px; }
+  textarea, .output-text { height: 120px; min-height: 120px; }
+}

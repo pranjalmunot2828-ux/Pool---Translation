@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pool Translation - a simple language translation tool.">
+  <title>Pool Translation | Language Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">文</span> Pool Translation</a>
+    <span class="tagline">LANGUAGES BRING US TOGETHER</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">SIMPLE • SMART • CONNECTED</p>
+      <h1>Say it in <span>any language.</span></h1>
+      <p class="subtitle">Translate words and sentences in just a few clicks.</p>
+    </section>
+
+    <section class="translator-card" aria-label="Language translator">
+      <div class="language-row">
+        <label class="language-field">
+          <span>TRANSLATE FROM</span>
+          <select id="sourceLanguage">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="mr">Marathi</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="ar">Arabic</option>
+            <option value="bn">Bengali</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+          </select>
+        </label>
+
+        <button class="swap-button" id="swapButton" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+        <label class="language-field">
+          <span>TRANSLATE TO</span>
+          <select id="targetLanguage">
+            <option value="hi" selected>Hindi</option>
+            <option value="en">English</option>
+            <option value="mr">Marathi</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+            <option value="ar">Arabic</option>
+            <option value="bn">Bengali</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="text-panels">
+        <div class="panel">
+          <div class="panel-heading">
+            <label for="inputText">YOUR TEXT</label>
+            <span id="characterCount">0 characters</span>
+          </div>
+          <textarea id="inputText" maxlength="450" placeholder="Type or paste your text here..."></textarea>
+          <button class="text-action" id="clearButton" type="button">Clear text</button>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="panel-heading">
+            <span>TRANSLATION</span>
+            <span class="output-mark">RESULT</span>
+          </div>
+          <div id="outputText" class="output-text" aria-live="polite">Your translation will appear here...</div>
+          <div class="output-actions">
+            <button class="text-action" id="copyButton" type="button">Copy</button>
+            <button class="text-action" id="speakButton" type="button">Listen 🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="translateButton" class="translate-button" type="button">Translate now <span>→</span></button>
+      <p id="statusMessage" class="status" role="status">Ready to translate.</p>
+    </section>
+
+    <p class="footnote">Powered by the MyMemory translation service. An internet connection is required.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
